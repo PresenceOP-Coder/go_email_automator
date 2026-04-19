@@ -1,0 +1,32 @@
+services:
+  - type: cron
+    name: go-email-automator
+    runtime: go
+    schedule: "0 10 * * 1-5"
+    buildCommand: go build -o bin/email-automator .
+    startCommand: ./bin/email-automator
+    envVars:
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: MAX_WORKERS
+        value: "3"
+      - key: DRY_RUN
+        value: "true"
+      - key: CONTACTS_FILE
+        value: contacts.txt
+      - key: GITHUB_URL
+        sync: false
+      - key: LINKEDIN_URL
+        sync: false
+      - key: RESUME_PATH
+        value: shreyas_96.pdf
+      - key: RESUME_NAME
+        value: Shreyas_Prajapati_Resume.pdf
+      - key: SENT_LOG_FILE
+        value: sent_recipients.txt

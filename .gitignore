@@ -1,0 +1,5 @@
+.env
+*.exe
+sent_recipients.txt
+bin/
+email-automator
